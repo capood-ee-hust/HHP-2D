@@ -2,9 +2,9 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<title>Thước và compa</title>
-<meta name="claude:search" content="Ứng dụng vẽ hình học phẳng động bằng tiếng Việt. Người dùng chạm để dựng điểm, đoạn thẳng, đường tròn, tiếp tuyến, tam giác, tứ giác, đa giác đều rồi kéo điểm để hình thay đổi theo. Có đo độ dài, đo góc, quỹ tích, lưu ảnh và nạp công cụ từ file .gsp. Nền giấy ô li, mực tím. Tương tự Geometer's Sketchpad hoặc GeoGebra, dynamic geometry.">
-<meta name="description" content="Ứng dụng vẽ hình học phẳng động bằng tiếng Việt, chạy trên trình duyệt.">
+<title>Hình học phẳng</title>
+<meta property="og:title" content="Hình học phẳng">
+<meta name="claude:search" content="Ứng dụng vẽ hình học phẳng động bằng tiếng Việt. Người dùng chạm để dựng điểm, đoạn thẳng, đường tròn, tiếp tuyến, tam giác, tứ giác, đa giác đều rồi kéo điểm để hình thay đổi theo. Vẽ được trên nhiều trang (tab), có đo độ dài, đo góc, quỹ tích, lưu ảnh và nạp công cụ từ file .gsp. Nền giấy ô li, mực tím. Tương tự Geometer's Sketchpad hoặc GeoGebra, dynamic geometry.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=STIX+Two+Text:ital@0;1&display=swap">
 <style>
@@ -24,13 +24,21 @@ button{border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit
 </head>
 <body>
 <style>
-header{background:var(--field);color:var(--on);display:flex;align-items:center;gap:2px;padding:0 6px 0 16px;height:50px;flex:none;--claude-color:#fff;--claude-background:transparent}
-header h1{font-size:17px;font-weight:600;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header{background:var(--field);color:var(--on);display:flex;align-items:center;gap:0 2px;padding:0 6px 0 16px;min-height:50px;flex:none;--claude-color:#fff;--claude-background:transparent}
+header h1{font-size:17px;font-weight:600;margin:0;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 header button{height:44px;min-width:44px;padding:0 10px;border-radius:8px;display:grid;place-items:center;font-weight:500}
 header button:hover{background:#ffffff22}header button:disabled{opacity:.35;cursor:default}
 header :focus-visible{outline-color:#fff}
 header svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#menu{position:absolute;z-index:30;top:54px;right:8px;width:min(310px,calc(100vw - 16px));max-height:calc(100% - 70px);overflow:auto;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:6px;box-shadow:0 10px 30px #1a104840}
+#pages{flex:1;align-self:flex-end;display:flex;align-items:flex-end;gap:3px;overflow-x:auto;scrollbar-width:none;padding:0 6px 0 18px}
+#pages>div{flex:none;display:flex;border-radius:9px 9px 0 0;background:#ffffff1a}
+#pages button{height:40px;min-width:0;padding:0 14px;border-radius:9px 9px 0 0;font-size:14px;display:block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pages .on{background:var(--paper);color:var(--ink)}#pages .on button{font-weight:600}#pages .on button:hover{background:none}
+#pages .on [data-p]{padding-inline-end:4px}#pages .more{padding:0 10px 0 6px;min-width:34px;font-size:12px}
+#pages .on :focus-visible{outline-color:var(--red)}
+#pages .new{position:sticky;right:0;background:var(--field);flex:none;min-width:42px;font-size:22px;font-weight:400;line-height:1;padding:0}
+@media(max-width:760px){header{flex-wrap:wrap}header h1{flex:1}#pages{order:9;flex:0 0 100%;padding:0 6px 0 0;margin-inline-start:-6px}}
+#menu{position:absolute;z-index:30;top:54px;right:8px;width:min(310px,calc(100vw - 16px));max-height:calc(100% - 112px);overflow:auto;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:6px;box-shadow:0 10px 30px #1a104840}
 #menu button{display:flex;width:100%;min-height:44px;align-items:center;gap:10px;text-align:start;padding:6px 12px;border-radius:8px}
 #menu button:hover{background:var(--panel)}
 #menu hr{border:0;border-top:1px solid var(--rule);margin:6px 0}
@@ -39,7 +47,8 @@ header svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;s
 #menu [aria-checked=true]::after{content:"Bật";color:var(--red);font-weight:600}
 </style>
 <header>
-<h1>Thước và compa</h1>
+<h1>Hình học phẳng</h1>
+<div id="pages" role="tablist" aria-label="Các trang"></div>
 <button id="undo" aria-label="Hoàn tác" title="Hoàn tác (Ctrl+Z)"><svg viewBox="0 0 24 24"><path d="M8 5 3 10l5 5M3 10h11a6 6 0 0 1 0 12h-3"/></svg></button>
 <button id="redo" aria-label="Làm lại" title="Làm lại (Ctrl+Y)"><svg viewBox="0 0 24 24"><path d="m16 5 5 5-5 5M21 10H10a6 6 0 0 0 0 12h3"/></svg></button>
 <button id="menuB" aria-haspopup="menu" aria-expanded="false" aria-controls="menu">Tệp</button>
@@ -456,7 +465,9 @@ const ICON={move:'<svg viewBox="0 0 62 44" aria-hidden="true"><path d="M24 7v28l
 /* ---------- 5. Trạng thái và khung nhìn ---------- */
 const cv=$('cv'),cx=cv.getContext('2d');
 let view={s:40,x:0,y:0,w:300,h:300},auto=true,sel=new Set(),multi=false,tool=TOOL.move,slots=[],fresh=[],cur=null,touch=false,hot=null,op=null,opt={grid:true,snap:false,all:false},play=new Map(),raf=0,crop=null; // crop: đang chọn vùng để lưu ảnh {f:'PNG'|'SVG', r:{x0,y0,x1,y1} theo cm}
-const undo=[],redo=[];let last='';
+let undo=[],redo=[],last='';
+// Nhiều trang: mỗi trang giữ {n:tên, d:hình (JSON), u/r:hoàn tác/làm lại, v:khung nhìn, a:tự căn vừa}
+const BLANK='{"v":1,"n":1,"o":[]}';let pages=[{n:'Trang 1',d:BLANK}],pi=0;
 const ptr=new Map();
 const world=p=>({x:(p.x-view.x)/view.s,y:(p.y-view.y)/view.s});
 const need=()=>{if(!raf)raf=requestAnimationFrame(paint)};
@@ -491,15 +502,30 @@ function size(){const b=$('stage').getBoundingClientRect(),r=devicePixelRatio||1
 const zoomAt=(k,p)=>{const s=Math.max(4,Math.min(600,view.s*k));k=s/view.s;view.x=p.x-(p.x-view.x)*k;view.y=p.y-(p.y-view.y)*k;view.s=s;auto=false;need()};
 const pack=()=>JSON.stringify({v:1,n:doc.n,o:doc.o});
 function commit(){fresh=[];const j=pack();if(j!=last){undo.push(last);if(undo.length>200)undo.shift();redo.length=0;last=j}save();ui()}
-function save(){try{localStorage.setItem('thuoc-compa',JSON.stringify({d:last,mine,opt}))}catch(e){}}
-function load(j){const d=typeof j=='string'?JSON.parse(j):j;if(!d||!Array.isArray(d.o))throw Error('File không đúng định dạng');
+const pageData=()=>pages.map((p,i)=>({n:p.n,d:i==pi?last:p.d}));
+function save(){try{localStorage.setItem('thuoc-compa',JSON.stringify({pages:pageData(),pi,d:last,mine,opt}))}catch(e){}}
+function leave(){pick('move');play.clear();commit();Object.assign(pages[pi],{d:last,u:undo,r:redo,v:[view.s,view.x,view.y],a:auto})}
+function enter(i){pi=i;const p=pages[i];load(p.d);last=p.d;undo=p.u||[];redo=p.r||[];
+  if(p.v&&!p.a){[view.s,view.x,view.y]=p.v;auto=false}else if(doc.o.length)fit();else{Object.assign(view,{s:40,x:view.w/2,y:view.h/2});auto=false}
+  save();tabs();ui();need()}
+const goPage=i=>{if(i!=pi&&pages[i]){leave();enter(i)}};
+const newName=()=>{let k=1;while(pages.some(p=>p.n=='Trang '+k))k++;return'Trang '+k};
+function addPage(n=newName(),d=BLANK,i=pages.length){if(pages.length>=60)return toast('Đã có 60 trang, hãy xóa bớt hoặc lưu ra file');leave();pages.splice(i,0,{n,d});enter(i);return true}
+function dropPage(i){if(pages.length==1){pages=[{n:'Trang 1',d:BLANK}];return enter(0)}pages.splice(i,1);enter(Math.min(i,pages.length-1))}
+function renamePage(i){ask('Đổi tên trang',`<input id="dI" maxlength="40" aria-label="Tên trang" value="${esc(pages[i].n)}">`,'Lưu').then(n=>{if(n){pages[i].n=n;save();tabs()}});$('dI').select()}
+function movePage(d){const j=pi+d;if(!pages[j])return;[pages[pi],pages[j]]=[pages[j],pages[pi]];pi=j;save();tabs()}
+function tabs(){$('pages').innerHTML=pages.map((p,i)=>`<div class="${i==pi?'on':''}"><button role="tab" data-p="${i}" aria-selected="${i==pi}" title="${esc(p.n)}">${esc(p.n)}</button>${i==pi?'<button class="more" aria-label="Tùy chọn trang" aria-haspopup="menu">▼</button>':''}</div>`).join('')+'<button class="new" aria-label="Thêm trang" title="Thêm trang">+</button>';
+  $('pages').querySelector('.on').scrollIntoView({block:'nearest',inline:'nearest'})}
+function clean(j){const d=typeof j=='string'?JSON.parse(j):j;if(!d||!Array.isArray(d.o))throw Error('File không đúng định dạng');
   const seen=new Set(),o=[];let n=1;for(const x of d.o){if(!x||!Object.hasOwn(EV,x.t)||!Array.isArray(x.p)||seen.has(x.i)||x.p.some(p=>!seen.has(p)))continue;if(x.nm!=null)x.nm=String(x.nm).slice(0,30);if(x.s!=null)x.s=String(x.s).slice(0,300);seen.add(x.i);o.push(x);n=Math.max(n,x.i+1)}
-  doc={n,o};LANG.clear();play.clear();sel.clear();slots=[];fresh=[];evAll();need()}
+  return{n,o}}
+const norm=j=>JSON.stringify({v:1,...clean(j)});
+function load(j){doc=clean(j);LANG.clear();play.clear();sel.clear();slots=[];fresh=[];evAll();need()}
 const restore=j=>{load(j);last=j;save();ui()};
 const goUndo=()=>{if(slots.length||fresh.length)return cancel();if(undo.length){redo.push(last);restore(undo.pop())}},goRedo=()=>{if(redo.length){undo.push(last);restore(redo.pop())}};
 let tt;let toast=s=>{const e=$('toast');e.textContent=s;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3200)};
 function kill(ids){const s=new Set();ids.forEach(i=>deps(i).forEach(x=>s.add(x)));doc.o=doc.o.filter(o=>!s.has(o.i));s.forEach(i=>{sel.delete(i);play.delete(i)})}
-function cancel(){if(fresh.length)kill(fresh);fresh=[];slots=[];ui();need()}
+function cancel(){if(fresh.length){kill(fresh);if(last)doc.n=JSON.parse(last).n}fresh=[];slots=[];ui();need()}
 
 /* ---------- 6. Chạm và kéo ---------- */
 const vis=o=>VAL.get(o.i)&&(!o.h||opt.all),TOL=()=>touch?22:11;
@@ -697,7 +723,8 @@ const shut=ok=>{const i=$('dI'),v=ok?(i?i.value.trim():true):null;$('dlg').close
 $('dY').onclick=()=>shut(true);$('dN').onclick=()=>shut(false);$('dlg').addEventListener('cancel',e=>{e.preventDefault();shut(false)});$('dlg').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='dI'){e.preventDefault();shut(true)}});
 
 /* ---------- 8. Tệp, hình mẫu ---------- */
-let dl=null;const slug=()=>'hinh-ve';
+let dl=null;const slug=()=>pages.length<2&&/^Trang \d+$/.test(pages[pi].n)?'hinh-ve':plain(pages[pi].n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'hinh-ve';
+const allJson=()=>JSON.stringify({v:2,pages:pageData().map(p=>{const d=JSON.parse(p.d);return{name:p.n,n:d.n,o:d.o}}),mine});
 function shot(q){const b=q?{x:q.x0,y:q.y0,w:q.x1-q.x0,h:q.y1-q.y0}:box(.75);if(!b)return null;const s=q?view.s:48;return{b,v:{s,x:-b.x*s,y:-b.y*s,w:b.w*s,h:b.h*s}}}
 function svgOut(c){const q=shot(c);if(!q)return null;evAll();const p=sPen();scene(p,q.v,{pal:LIGHT,print:1});const w=Math.ceil(q.v.w),h=Math.ceil(q.v.h);return`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><clipPath id="vung"><rect width="${w}" height="${h}"/></clipPath><rect width="${w}" height="${h}" fill="#fff"/><g clip-path="url(#vung)">${p.o.join('')}</g></svg>`}
 function pngOut(r){const q=shot(r);if(!q)return null;const m=Math.max(q.v.w,q.v.h),k=Math.min(6,Math.max(3,1800/m),4000/m),c=document.createElement('canvas');c.width=q.v.w*k;c.height=q.v.h*k;const g=c.getContext('2d');g.scale(k,k);g.fillStyle='#fff';g.fillRect(0,0,q.v.w,q.v.h);evAll();scene(cPen(g),q.v,{pal:LIGHT,print:1});return c}
@@ -714,36 +741,48 @@ const SAMPLE={
  'Đường tròn Euler':()=>{TOOL.c9.f(Pt('pt',[],{x:-1,y:-3.2},'A'),Pt('pt',[],{x:-3.4,y:2},'B'),Pt('pt',[],{x:3.2,y:2},'C'))},
  'Quỹ tích trực tâm':()=>{const o=Pt('pt',[],{x:0,y:0},'O'),r=add('pt',[],{x:1.8,y:1.74}),c=add('circ',[o,r]),b=Pt('on',[c],{u:2.5},'B'),d=Pt('on',[c],{u:.64},'C'),a=Pt('on',[c],{u:-1.9},'A');ring([a,b,d]);const h=Pt('tc',[a,b,d],{n:'H'},'H');S(a,Pt('foot',[a,S(b,d)],{},'D'),DSH);S(b,Pt('foot',[b,S(a,d)],{},'E'),DSH);add('loc',[a,h],{c:1})}};
 function sample(n){doc={n:1,o:[]};VAL.clear();LANG.clear();sel.clear();play.clear();SAMPLE[n]();fit()}
-const menu=()=>[...Object.keys(SAMPLE).map(n=>['Mẫu: '+n,()=>{pick('move');sample(n);commit()}]),0,
- ['Hình mới (trang trắng)',()=>{pick('move');doc={n:1,o:[]};VAL.clear();play.clear();commit();Object.assign(view,{s:40,x:view.w/2,y:view.h/2});need()}],
- ['Mở file .gsp hoặc .json',()=>$('file').click()],['Lưu hình (.json)',()=>saveText(slug()+'.json',JSON.stringify({v:1,n:doc.n,o:doc.o,mine}))],['Lưu ảnh PNG (chọn vùng)',()=>startCrop('PNG')],['Lưu ảnh SVG (chọn vùng)',()=>startCrop('SVG')],0,
+const menu=()=>[...Object.keys(SAMPLE).map(n=>['Mẫu: '+n,()=>{if(doc.o.length&&!addPage(n))return;sample(n);last=pack();undo.length=redo.length=0;save();ui()}]),0,
+ ['Trang mới',()=>addPage()],['Xóa trắng trang này',()=>{pick('move');doc={n:1,o:[]};VAL.clear();play.clear();commit();need()}],0,
+ ['Mở file .gsp hoặc .json',()=>$('file').click()],['Lưu tất cả các trang (.json)',()=>saveText('hinh-ve.json',allJson())],['Lưu ảnh PNG (chọn vùng)',()=>startCrop('PNG')],['Lưu ảnh SVG (chọn vùng)',()=>startCrop('SVG')],0,
  ['Nền ô li',()=>opt.grid=!opt.grid,'grid'],['Bắt điểm vào ô li',()=>opt.snap=!opt.snap,'snap'],['Xem đối tượng ẩn',()=>opt.all=!opt.all,'all'],0,['Hướng dẫn',help]];
+const pageMenu=()=>[['Đổi tên',()=>renamePage(pi)],['Nhân đôi trang',()=>{commit();let k=2;const b=pages[pi].n.replace(/ \(\d+\)$/,'');while(pages.some(p=>p.n==`${b} (${k})`))k++;addPage(`${b} (${k})`,last,pi+1)}],
+ ...(pi?[['Chuyển sang trái',()=>movePage(-1)]]:[]),...(pi<pages.length-1?[['Chuyển sang phải',()=>movePage(1)]]:[]),0,
+ ['Xóa trang',()=>{if(!doc.o.length&&pages.length>1){pick('move');return dropPage(pi)}ask('Xóa trang',`<p>Trang “${esc(pages[pi].n)}” và hình trên đó sẽ bị xóa, không hoàn tác được.</p>`,'Xóa').then(y=>{if(y){pick('move');dropPage(pi)}})}]];
 let MI=[];
-function openMenu(){MI=menu();$('menu').innerHTML=MI.map((m,i)=>m?`<button role="${m[2]?'menuitemcheckbox':'menuitem'}" data-i="${i}"${m[2]?` aria-checked="${!!opt[m[2]]}"`:''}>${esc(m[0])}</button>`:'<hr>').join('');$('menu').hidden=false;$('menuB').setAttribute('aria-expanded','true')}
+function openMenu(items=menu(),by=$('menuB')){MI=items;const b=by.getBoundingClientRect(),L=by.id!='menuB';Object.assign($('menu').style,{top:b.bottom+6+'px',right:L?'auto':'8px',left:L?Math.max(8,Math.min(b.left-120,innerWidth-318))+'px':'auto'});$('menu').innerHTML=MI.map((m,i)=>m?`<button role="${m[2]?'menuitemcheckbox':'menuitem'}" data-i="${i}"${m[2]?` aria-checked="${!!opt[m[2]]}"`:''}>${esc(m[0])}</button>`:'<hr>').join('');$('menu').hidden=false;$('menuB').setAttribute('aria-expanded',!L)}
 function closeMenu(){$('menu').hidden=true;$('menuB').setAttribute('aria-expanded','false')}
 $('menuB').onclick=()=>$('menu').hidden?openMenu():closeMenu();
 $('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=MI[+b.dataset.i];m[1]();if(m[2]){save();openMenu();need()}else closeMenu()});
-addEventListener('pointerdown',e=>{if(!$('menu').hidden&&!e.target.closest('#menu,#menuB'))closeMenu()});
-function help(){ask('Cách dùng','<ul><li><b>Điểm đỏ</b> kéo được, <b>điểm tím</b> được dựng theo nên tự chạy.</li><li>Vẽ đoạn, đường tròn: kéo từ điểm này sang điểm kia, hoặc chạm từng điểm.</li><li>Chạm gần chỗ hai đường cắt nhau sẽ lấy đúng giao điểm.</li><li><b>Chuột:</b> kéo chuột trái trên nền để quét chọn một vùng (giữ Shift để chọn thêm), giữ chuột phải để di chuyển trang, lăn chuột để phóng to, thu nhỏ.</li><li><b>Điện thoại:</b> một ngón kéo nền để di chuyển trang, hai ngón để phóng to, thu nhỏ. Bật “Chọn nhiều” thì kéo một ngón trên nền sẽ quét chọn vùng.</li><li>Đã chọn cả nhóm thì kéo một đối tượng trong nhóm là cả nhóm đi theo. Phím Delete để xóa.</li><li>Trên máy tính, kéo thanh ngăn cạnh bảng công cụ để đổi độ rộng; bấm đúp để ẩn hoặc hiện.</li><li>Chạm một đối tượng để đổi tên, màu, nét, ẩn hoặc xóa. Kéo được cả tên điểm và số đo.</li><li>Lưu ảnh PNG, SVG: kéo để chọn vùng cần lưu, chỉnh lại khung nếu cần, rồi bấm Lưu.</li><li>Mở file .gsp để nạp các công cụ (Custom Tools) có trong file đó. App chưa mở hình vẽ sẵn trong .gsp.</li><li>Hình tự lưu trên trình duyệt này. Muốn giữ lâu hoặc chuyển máy, hãy lưu file .json.</li></ul>','Đã hiểu','')}
+addEventListener('pointerdown',e=>{if(!$('menu').hidden&&!e.target.closest('#menu,#menuB,.more'))closeMenu()});
+$('pages').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.className=='new')addPage();else if(b.className=='more')$('menu').hidden?openMenu(pageMenu(),b):closeMenu();else goPage(+b.dataset.p)});
+$('pages').addEventListener('dblclick',e=>{const b=e.target.closest('[data-p]');if(b)renamePage(+b.dataset.p)});
+$('pages').addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d&&e.target.dataset.p&&pages[pi+d]){e.preventDefault();goPage(pi+d);$('pages').querySelector('.on button').focus()}});
+$('pages').addEventListener('wheel',e=>{$('pages').scrollLeft+=e.deltaY+e.deltaX},{passive:true});
+function help(){ask('Cách dùng','<ul><li><b>Điểm đỏ</b> kéo được, <b>điểm tím</b> được dựng theo nên tự chạy.</li><li>Vẽ đoạn, đường tròn: kéo từ điểm này sang điểm kia, hoặc chạm từng điểm.</li><li>Chạm gần chỗ hai đường cắt nhau sẽ lấy đúng giao điểm.</li><li><b>Chuột:</b> kéo chuột trái trên nền để quét chọn một vùng (giữ Shift để chọn thêm), giữ chuột phải để di chuyển trang, lăn chuột để phóng to, thu nhỏ.</li><li><b>Điện thoại:</b> một ngón kéo nền để di chuyển trang, hai ngón để phóng to, thu nhỏ. Bật “Chọn nhiều” thì kéo một ngón trên nền sẽ quét chọn vùng.</li><li>Đã chọn cả nhóm thì kéo một đối tượng trong nhóm là cả nhóm đi theo. Phím Delete để xóa.</li><li>Trên máy tính, kéo thanh ngăn cạnh bảng công cụ để đổi độ rộng; bấm đúp để ẩn hoặc hiện.</li><li>Chạm một đối tượng để đổi tên, màu, nét, ẩn hoặc xóa. Kéo được cả tên điểm và số đo.</li><li>Lưu ảnh PNG, SVG: kéo để chọn vùng cần lưu, chỉnh lại khung nếu cần, rồi bấm Lưu.</li><li>Mở file .gsp để nạp các công cụ (Custom Tools) có trong file đó. App chưa mở hình vẽ sẵn trong .gsp.</li><li><b>Nhiều trang:</b> bấm dấu + cạnh tên trang để thêm trang. Bấm ▼ trên tab để đổi tên, nhân đôi, đổi chỗ hoặc xóa.</li><li>Hình tự lưu trên trình duyệt này. Muốn giữ lâu hoặc chuyển máy, hãy lưu file .json (gồm tất cả các trang).</li></ul>','Đã hiểu','')}
 function importBuf(buf,name=''){const h=String.fromCharCode(...new Uint8Array(buf,0,Math.min(3,buf.byteLength)));
   if(h=='GSP'){const{tools,miss}=readGsp(buf);if(!tools.length)return toast('File này không có công cụ (Custom Tools) nào');let n=0;for(const r of tools){const j=JSON.stringify(r);if(!mine.some(m=>JSON.stringify(m)==j)){mine.push(r);n++}}
     regMine();$('q').value='';list();save();$('list').scrollTop=0;if(!opt.side)showSide();$('tools').classList.add('open');toast(n?`Đã nạp ${n} công cụ`+(miss.length?`. Không nạp được: ${miss.join(', ')}`:''):'Các công cụ này đã có sẵn');return n}
-  const d=JSON.parse(new TextDecoder().decode(buf));load(d);if(Array.isArray(d.mine)){for(const r of d.mine)if(r&&typeof r.n=='string'&&Array.isArray(r.in)&&Array.isArray(r.st)&&r.st.every(s=>s&&Object.hasOwn(EV,s.t)&&Array.isArray(s.p))&&!mine.some(m=>JSON.stringify(m)==JSON.stringify(r)))mine.push(r);regMine();list()}
-  fit();commit();toast('Đã mở hình')}
+  const d=JSON.parse(new TextDecoder().decode(buf)),src=Array.isArray(d.pages)?d.pages.slice(0,60).map(p=>[p?.name,p]):[[name.replace(/\.json$/i,''),d]],ps=src.map(([n,x])=>({n:String(n||newName()).slice(0,40),d:norm(x)}));if(!ps.length)throw Error('File trống');
+  if(Array.isArray(d.mine)){for(const r of d.mine)if(r&&typeof r.n=='string'&&Array.isArray(r.in)&&Array.isArray(r.st)&&r.st.every(s=>s&&Object.hasOwn(EV,s.t)&&Array.isArray(s.p))&&!mine.some(m=>JSON.stringify(m)==JSON.stringify(r)))mine.push(r);regMine();list()}
+  if(pages.length+ps.length>61)return toast('Quá nhiều trang, hãy xóa bớt trang trước khi mở');
+  leave();const swap=pages.length==1&&!doc.o.length;if(swap)pages=[];const i=pages.length;pages.push(...ps);enter(i);toast(ps.length>1?`Đã mở ${ps.length} trang`:'Đã mở hình trong trang mới')}
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{pick('move');importBuf(await f.arrayBuffer(),f.name)}catch(x){toast('Không đọc được file này')}};
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',async e=>{e.preventDefault();const f=e.dataTransfer?.files[0];if(f)try{importBuf(await f.arrayBuffer(),f.name)}catch(x){toast('Không đọc được file này')}});
 
 /* ---------- 9. Khởi động ---------- */
 function start(h){let s=null;try{s=JSON.parse(localStorage.getItem('thuoc-compa')||'null')}catch(e){}
   if(s?.opt)Object.assign(opt,s.opt);if(Array.isArray(s?.mine))mine=s.mine;regMine();setSide(opt.side??336);size();
-  try{const d=h?.d||s?.d;if(d&&JSON.parse(d).o.length)load(d);else throw 0}catch(e){sample('Tiếp tuyến và cát tuyến')}
-  last=pack();quick();list();fit();ui()}
+  const src=h?.pages?.length?h:s?.pages?.length?s:{pages:[{n:'Trang 1',d:h?.d||s?.d}],pi:0},ps=[];
+  for(const p of src.pages)try{ps.push({n:String(p.n||'Trang').slice(0,40),d:norm(p.d)})}catch(e){}
+  quick();list();
+  if(!ps.length||ps.length==1&&ps[0].d==BLANK){pages=[{n:'Trang 1',d:BLANK}];enter(0);sample('Tiếp tuyến và cát tuyến');last=pack();ui()}
+  else{pages=ps;enter(Math.max(0,Math.min(ps.length-1,src.pi|0)))}}
 new ResizeObserver(size).observe($('stage'));
 new MutationObserver(()=>{need();ctx()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{need();ctx()});
 document.fonts?.load?.('italic 19px "STIX Two Text"').then(need,()=>{});document.fonts?.ready.then(need);
-const hotApi=window.claude?.hot;hotApi?.snapshot?.(()=>({d:last}));hotApi?.ready?hotApi.ready(start):start(hotApi?.data);
+const hotApi=window.claude?.hot;hotApi?.snapshot?.(()=>({pages:pageData(),pi}));hotApi?.ready?hotApi.ready(start):start(hotApi?.data);
 window.claude?.use?.('downloads').then(d=>dl=d,()=>{});
-window.geo={readGsp,importBuf,TOOL,scratch,add,Pt,pick,sample,svgOut,pngOut,evAll,runRecipe,get doc(){return doc},get VAL(){return VAL},get mine(){return mine},get view(){return view},get tool(){return tool}};
+window.geo={readGsp,importBuf,TOOL,scratch,add,Pt,pick,sample,svgOut,pngOut,evAll,runRecipe,get doc(){return doc},get VAL(){return VAL},get mine(){return mine},get pages(){return pageData()},get pi(){return pi},get view(){return view},get tool(){return tool}};
 }
 </script>
 </body>
