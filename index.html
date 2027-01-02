@@ -1200,8 +1200,7 @@ function kill(ids){const s=new Set();ids.filter(i=>byId(i)?.t!='axis').forEach(i
 /* Xóa theo ý người dùng: chỉ mất đúng hình được chọn. Nếu còn hình khác dựng trên nó thì nó chỉ rút khỏi trang (rm),
    vẫn nằm ngầm để các hình kia tính được vị trí và chạy theo khi kéo; không còn ai cần thì bỏ hẳn. kill() xóa cả dây chuyền */
 function drop(ids){const a=ids.map(byId).filter(o=>o&&o.t!='axis'),n=a.length;for(const o of a){o.rm=o.h=1;sel.delete(o.i);play.delete(o.i)}const need=new Set();for(const o of doc.o)if(!o.rm)ancs(o.i).forEach(i=>need.add(i));doc.o=doc.o.filter(o=>!o.rm||need.has(o.i));return n}
-function delSel(){const ids=[...sel],n=drop(ids);sel.clear();if(!n)return;const left=ids.filter(byId),kept=new Set();left.forEach(i=>deps(i).forEach(x=>{const o=byId(x);if(o&&!o.h)kept.add(x)}));commit();need();const pg=pages[pi];
-  if(kept.size)toastAct(`Đã xóa. ${kept.size} hình dựng từ đó vẫn được giữ.`,'Xóa cả chúng',()=>{if(pages[pi]!=pg)return;kill(left.filter(i=>byId(i)?.rm));sel.clear();commit();need()},7000);else if(n>1)toast(`Đã xóa ${n} đối tượng. Bấm Hoàn tác để lấy lại.`)}
+function delSel(){const n=drop([...sel]);sel.clear();if(!n)return;commit();need();if(n>1)toast(`Đã xóa ${n} đối tượng. Bấm Hoàn tác để lấy lại.`)}
 function toastAct(s,label,f,ms){toast(s);const e=$('toast'),b=document.createElement('button');e.classList.add('act');b.textContent=label;b.onclick=()=>{e.hidden=true;f()};e.append(b);clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,ms)}
 function cancel(){if(fresh.length){kill(fresh);if(last)doc.n=JSON.parse(last).n}fresh=[];slots=[];ui();need()}
 
